@@ -24,9 +24,9 @@ Proyecto de pruebas de rendimiento con [k6](https://k6.io/) para validar el API 
 ## Evidencia visual
 
 ### Reporte de carga
-![Reporte de carga 1](k6-report.png)
+![Reporte de carga 1](pictures/k6-report.png)
 
-![Reporte de carga 2](k6-report2.png)
+![Reporte de carga 2](pictures/k6-report2.png)
 
 ### Reporte de estrés
-![Reporte de estrés](k6-stress-report.png)
+![Reporte de estrés](pictures/k6-stress-report.png)
