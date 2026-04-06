@@ -2,6 +2,7 @@ import { sleep, check } from 'k6';
 import { BASE_URL, thresholds } from '../config/config.js';
 import { getProducts, createPost } from '../services/api.js';
 import { customLatency, errorRate } from '../utils/metrics.js';
+import { htmlReport } from '../libs/k6-reporter.js';
 
 export const options = {
   scenarios: {
@@ -41,4 +42,16 @@ export default function () {
   errorRate.add(res2.status !== 201);
 
   sleep(2);
+}
+
+export function handleSummary(data) {
+  return {
+    stdout: JSON.stringify({
+      checks: data.metrics.checks,
+      http_req_duration: data.metrics.http_req_duration,
+    }, null, 2),
+
+    'results/load-summary.json': JSON.stringify(data, null, 2),
+    'results/load-summary.html': htmlReport(data),
+  };
 }
